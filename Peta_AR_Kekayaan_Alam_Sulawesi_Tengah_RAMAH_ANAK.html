@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Peta AR Kekayaan Alam Sulawesi Tengah</title>
+<meta name="claude:search" content="Peta 3D interaktif Sulawesi Tengah untuk siswa SD dengan mode AR kamera. Siswa mengetuk penanda untuk belajar kekayaan alam seperti nikel, gas, kakao, cengkih, dan hutan, lalu mengerjakan kuis 10 soal dan guru mengunduh nilai. Mirip atlas digital sekolah.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f8f1;--card:#fff;--tx:#1d2b22;--mut:#5b6b60;--pri:#1f8a4c;--pri2:#e8f5ec;--bd:#d5e2d9;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a15;--card:#1b261f;--tx:#e8f1ea;--mut:#9fb2a5;--pri:#4cc183;--pri2:#203a2a;--bd:#2f4336;--bad:#ff7b6b}}
+:root[data-theme="dark"]{--bg:#121a15;--card:#1b261f;--tx:#e8f1ea;--mut:#9fb2a5;--pri:#4cc183;--pri2:#203a2a;--bd:#2f4336;--bad:#ff7b6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:12px}
+h1{font-size:1.35rem;margin:6px 0 2px}
+.sub{color:var(--mut);margin:0 0 10px;font-size:.92rem}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button,.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button{flex:1}
+.tabs button.on,.btn.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+.btn.bad{color:var(--bad)}
+section{display:none}section.on{display:block}
+#stage{position:relative;height:min(62vh,540px);border-radius:16px;overflow:hidden;background:linear-gradient(#bfe6f5,#5fb1d6);border:1px solid var(--bd)}
+#stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+#stage.ar{background:#000}#stage.ar video{display:block}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.tools{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#123;font-size:18px;font-weight:700;cursor:pointer}
+.hint{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;padding:4px 10px;border-radius:99px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:6px 11px;font:inherit;font-size:.88rem;cursor:pointer}
+.chip.on{background:var(--pri2);border-color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px}
+.card h2{margin:0 0 2px;font-size:1.15rem}
+.tag{color:var(--pri);font-weight:600;font-size:.9rem}
+.fact{background:var(--pri2);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:.93rem}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--pri);background:var(--pri2)}.opt.no{border-color:var(--bad)}
+input{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;margin:4px 0 10px}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin-bottom:10px}.bar i{display:block;height:100%;background:var(--pri);width:0}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+.big{font-size:2.6rem;font-weight:800;color:var(--pri);margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.note{color:var(--mut);font-size:.85rem}
+.ph{border-radius:12px;overflow:hidden;margin:8px 0;border:1px solid var(--bd)}.ph svg{display:block;width:100%;height:auto}
+.musicbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:9px 11px;margin:10px 0 12px}
+.musicbar label{font-size:.85rem;font-weight:600}.musicbar input[type=range]{width:100px;margin:0;accent-color:var(--pri)}
+.musicbar .note{margin-left:auto}.learnhead{font-weight:700;color:var(--pri);margin:10px 0 2px}.learntext{margin:3px 0 8px}
+</style>
+</head>
+<body>
+<main>
+<h1>🗺️ Peta AR Kekayaan Alam Sulawesi Tengah</h1>
+<p class="sub">Ayo jelajahi kekayaan alam Sulawesi Tengah! Putar peta, pilih gambar, lalu baca penjelasannya.</p>
+<div class="musicbar" aria-label="Musik pembelajaran">
+  <button class="btn pri" id="musicBtn" type="button">▶ Putar Musik Ceria</button>
+  <label for="musicVol">Volume</label><input id="musicVol" type="range" min="0" max="0.25" step="0.01" value="0.08" aria-label="Atur volume musik">
+  <span class="note" id="musicMsg">Musik instrumental ringan</span>
+</div>
+<div class="tabs"><button class="on" data-t="peta">🗺️ Peta</button><button data-t="kuis">📝 Kuis</button><button data-t="nilai">📊 Nilai</button></div>
+
+<section id="peta" class="on">
+<div id="stage"><video id="vid" playsinline muted></video><canvas id="cv"></canvas>
+<div class="tools"><button id="zi" aria-label="Perbesar">+</button><button id="zo" aria-label="Perkecil">−</button><button id="ar" aria-label="Mode AR">📷</button></div>
+<div class="hint" id="hint">Geser untuk memutar</div></div>
+<div class="chips" id="chips"></div>
+<div class="card" id="info"><h2>Selamat datang, Penjelajah Cilik! 👋</h2>
+<p><b>Apa itu kekayaan alam?</b> Kekayaan alam adalah segala sesuatu dari alam yang dapat dimanfaatkan manusia, misalnya tanah, air, tumbuhan, hewan, dan bahan tambang.</p>
+<p><b>Apa yang akan kita pelajari?</b> Kita akan mengenal hasil perkebunan, hasil hutan, kekayaan laut, dan bahan tambang dari Sulawesi Tengah.</p>
+<div class="fact">🧭 <b>Cara belajar:</b> Pilih nama kekayaan alam pada tombol di bawah peta. Baca tempat asal, manfaat, dan cara menjaganya. Setelah itu, kerjakan kuis!</div>
+<p class="note">Mode AR menggunakan kamera. Izinkan akses kamera saat diminta dan gunakan halaman melalui tautan HTTPS.</p></div>
+</section>
+
+<section id="kuis"><div class="card" id="qbox"></div></section>
+
+<section id="nilai"><div class="card"><h2>Rekap Nilai Siswa</h2>
+<p class="note">Nilai tersimpan di perangkat ini. Guru dapat mengunduhnya sebagai file CSV (bisa dibuka di Excel).</p>
+<div class="wrap"><table><thead><tr><th>No</th><th>Nama</th><th>Kelas</th><th>Nilai</th><th>Benar</th><th>Waktu</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p id="empty" class="note">Belum ada nilai.</p>
+<div class="row"><button class="btn pri" id="dl">⬇️ Unduh Nilai (CSV)</button><button class="btn bad" id="clr">Hapus semua</button></div>
+<p class="note" id="dmsg"></p></div></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+
+// ---------- Musik instrumental ceria (dibuat langsung oleh browser, tanpa lagu berhak cipta) ----------
+const musicBtn=document.getElementById('musicBtn'),musicVol=document.getElementById('musicVol'),musicMsg=document.getElementById('musicMsg');
+let musicCtx=null,musicTimer=null,musicStep=0,musicGain=null;
+const melody=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46,523.25,587.33,659.25,587.33,392.00,493.88,587.33,493.88];
+function playNote(freq){if(!musicCtx||!musicGain)return;const now=musicCtx.currentTime;const osc=musicCtx.createOscillator(),gain=musicCtx.createGain();osc.type='sine';osc.frequency.setValueAtTime(freq,now);gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,Number(musicVol.value)),now+.035);gain.gain.exponentialRampToValueAtTime(.0001,now+.32);osc.connect(gain);gain.connect(musicGain);osc.start(now);osc.stop(now+.34)}
+async function startMusic(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC){musicMsg.textContent='Browser belum mendukung musik.';return}if(!musicCtx){musicCtx=new AC();musicGain=musicCtx.createGain();musicGain.gain.value=.65;musicGain.connect(musicCtx.destination)}await musicCtx.resume();if(musicTimer)clearInterval(musicTimer);playNote(melody[musicStep%melody.length]);musicStep++;musicTimer=setInterval(()=>{playNote(melody[musicStep%melody.length]);musicStep++},380);musicBtn.textContent='⏸ Jeda Musik';musicMsg.textContent='Musik sedang diputar';}catch(e){musicMsg.textContent='Musik tidak dapat diputar di perangkat ini.'}}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(musicCtx&&musicCtx.state==='running')musicCtx.suspend();musicBtn.textContent='▶ Putar Musik Ceria';musicMsg.textContent='Musik dijeda'}
+musicBtn.addEventListener('click',()=>musicTimer?stopMusic():startMusic());
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&musicTimer)stopMusic()});
+
+// ---------- Data ----------
+const POLY=[[119.9,0.95],[120.5,1.15],[121.2,1.3],[121.8,1.2],[122.25,0.95],[122.0,0.65],[121.3,0.5],[120.7,0.2],[120.2,-0.5],[120.15,-0.85],[120.75,-1.4],[121.2,-1.1],[121.6,-0.9],[122.1,-0.75],[122.7,-0.85],[123.2,-0.95],[123.35,-1.25],[122.9,-1.45],[122.5,-1.65],[122.3,-1.5],[122.2,-1.9],[122.4,-2.5],[122.1,-2.9],[121.2,-2.9],[120.4,-2.7],[119.7,-2.2],[119.5,-1.5],[119.7,-0.9],[119.75,-0.65],[119.85,0],[119.8,0.5]];
+const MT=[[120.15,-1.5,1.3,.45],[120.0,-0.4,.9,.4],[120.6,-2.3,1.2,.5],[121.8,-2.3,1.0,.45],[121.0,-1.7,.8,.5],[122.5,-1.1,.7,.5],[121.0,.9,.6,.5],[120.4,.6,.5,.4],[119.95,-1.1,-.25,.2]];
+const RES=[
+{id:'nikel',e:'⛏️',n:'Nikel',d:'Kabupaten Morowali',lo:121.95,la:-2.55,t:'Nikel adalah logam yang berasal dari batuan di dalam tanah. Nikel dapat digunakan untuk membuat bahan campuran logam dan baterai.',f:'Nikel termasuk sumber daya alam yang tidak dapat diperbarui. Kita harus menggunakannya dengan bijak dan menjaga lingkungan di sekitar tambang.'},
+{id:'gas',e:'🔥',n:'Gas Alam',d:'Kabupaten Banggai',lo:122.45,la:-1.1,t:'Gas alam adalah bahan bakar yang berasal dari dalam bumi. Gas alam dapat digunakan untuk memasak, industri, dan menghasilkan listrik.',f:'Gas alam terbentuk dalam waktu sangat lama. Karena jumlahnya terbatas, gunakan energi seperlunya.'},
+{id:'kakao',e:'🍫',n:'Kakao',d:'Kabupaten Parigi Moutong',lo:120.45,la:-0.35,t:'Kakao berasal dari biji buah pohon kakao. Biji kakao diolah menjadi bahan utama untuk membuat cokelat. Petani menanam kakao di kebun.',f:'Kakao dapat ditanam kembali. Petani perlu merawat tanaman dan menjaga kesuburan tanah.'},
+{id:'cengkih',e:'🌸',n:'Cengkih',d:'Kabupaten Toli-Toli',lo:120.75,la:1.0,t:'Cengkih adalah kuncup bunga dari pohon cengkih yang dikeringkan. Cengkih digunakan sebagai bumbu dan bahan pewangi. Toli-Toli dikenal sebagai salah satu daerah penghasil cengkih.',f:'Pohon cengkih dapat hidup lama. Kita perlu merawat kebun dan tidak merusak tanaman.'},
+{id:'sawit',e:'🌴',n:'Kelapa Sawit',d:'Kabupaten Buol',lo:121.8,la:1.05,t:'Kelapa sawit adalah tanaman yang buahnya dapat diolah menjadi minyak. Minyak sawit digunakan untuk membuat minyak goreng, sabun, dan beberapa produk makanan.',f:'Perkebunan harus dikelola dengan baik. Jangan membuka kebun dengan merusak hutan dan habitat hewan.'},
+{id:'emas',e:'🪙',n:'Emas',d:'Poboya, Kota Palu',lo:119.95,la:-0.85,t:'Emas adalah logam berwarna kuning mengkilap yang terdapat di dalam batuan. Emas digunakan untuk perhiasan dan beberapa bagian alat elektronik.',f:'Emas termasuk sumber daya alam yang tidak dapat diperbarui. Kegiatan pertambangan harus memperhatikan keselamatan dan kelestarian lingkungan.'},
+{id:'bawang',e:'🧅',n:'Bawang Merah',d:'Lembah Palu dan Kabupaten Sigi',lo:119.98,la:-1.35,t:'Bawang merah adalah tanaman yang bagian umbinya digunakan sebagai bumbu masakan. Bawang merah dari Lembah Palu dikenal sebagai bahan bawang goreng.',f:'Bawang merah dapat ditanam kembali. Petani perlu menghemat air dan menjaga tanah agar tetap subur.'},
+{id:'hutan',e:'🌳',n:'Hutan Lore Lindu',d:'Kabupaten Poso dan Sigi',lo:120.2,la:-1.55,t:'Hutan Lore Lindu memiliki banyak pohon dan menjadi tempat hidup berbagai hewan, seperti anoa, tarsius, dan burung maleo. Hutan juga membantu menjaga air dan udara.',f:'Jangan menebang pohon sembarangan, membakar hutan, atau mengganggu satwa. Hutan yang sehat bermanfaat bagi manusia dan hewan.'},
+{id:'danau',e:'🏞️',n:'Danau Poso',d:'Kabupaten Poso',lo:120.6,la:-1.85,t:'Danau Poso adalah danau besar di Sulawesi Tengah. Danau dimanfaatkan untuk perikanan, wisata, dan sumber air bagi lingkungan sekitarnya.',f:'Jaga danau dengan tidak membuang sampah ke air. Air bersih penting bagi manusia, ikan, dan makhluk hidup lainnya.'},
+{id:'rotan',e:'🪑',n:'Rotan',d:'Poso dan Morowali Utara',lo:121.35,la:-1.9,t:'Rotan adalah tumbuhan yang batangnya panjang dan lentur. Batang rotan dapat dianyam menjadi kursi, keranjang, dan berbagai kerajinan.',f:'Rotan tumbuh di hutan. Ambillah rotan secukupnya dan jaga hutan tempat rotan tumbuh.'},
+{id:'togean',e:'🐠',n:'Laut Kepulauan Togean',d:'Kabupaten Tojo Una-Una',lo:121.95,la:-0.45,t:'Kepulauan Togean berada di Teluk Tomini. Lautnya memiliki terumbu karang dan berbagai jenis ikan. Laut juga menjadi tempat nelayan mencari ikan.',f:'Jangan membuang sampah ke laut, merusak terumbu karang, atau menangkap ikan dengan cara yang merusak.'},
+{id:'rumput',e:'🌊',n:'Rumput Laut',d:'Perairan Kabupaten Banggai dan sekitarnya',lo:122.9,la:-1.85,t:'Rumput laut adalah tumbuhan yang hidup di laut. Petani membudidayakannya dengan tali di perairan yang sesuai. Rumput laut dapat diolah menjadi agar-agar dan bahan makanan.',f:'Rumput laut dapat dibudidayakan kembali. Jaga kebersihan laut agar tanaman dan hewan laut tetap hidup.'}
+];
+const LAB=[['Toli-Toli',120.4,.85],['Buol',121.5,.8],['Donggala',119.78,-.3],['Kota Palu',119.78,-.95],['Sigi',120.2,-1.05],['Parigi Moutong',120.55,.0],['Poso',120.85,-1.55],['Tojo Una-Una',121.4,-.95],['Banggai',122.8,-1.1],['Morowali',121.6,-2.45]];
+const Q=[
+['Apa ibu kota Provinsi Sulawesi Tengah?',['Palu','Poso','Luwuk','Buol'],0,'Kota Palu adalah ibu kota Sulawesi Tengah.'],
+['Tambang nikel terkenal ada di kabupaten ...',['Sigi','Morowali','Buol','Toli-Toli'],1,'Nikel banyak ditambang di Morowali.'],
+['Biji kakao dari Parigi Moutong diolah menjadi ...',['Minyak goreng','Kecap','Cokelat','Garam'],2,'Biji kakao dijemur lalu dibuat cokelat.'],
+['Daerah penghasil cengkih yang terkenal adalah ...',['Toli-Toli','Morowali','Banggai','Tojo Una-Una'],0,'Toli-Toli terkenal dengan kebun cengkihnya.'],
+['Gas alam dari Banggai digunakan sebagai ...',['Makanan','Bahan bakar','Pakaian','Pupuk tanaman'],1,'Gas alam dipakai sebagai bahan bakar dan pembangkit listrik.'],
+['Danau besar yang ada di Kabupaten Poso adalah ...',['Danau Toba','Danau Tempe','Danau Poso','Danau Singkarak'],2,'Danau Poso ada di Kabupaten Poso.'],
+['Burung maleo hidup di hutan seperti ...',['Lore Lindu','Padang pasir','Kutub','Kota besar'],0,'Maleo hidup di hutan Sulawesi, misalnya Lore Lindu.'],
+['Kepulauan yang terkenal dengan terumbu karang di Teluk Tomini adalah ...',['Kep. Seribu','Kep. Togean','Kep. Karimun','Kep. Aru'],1,'Kepulauan Togean punya laut jernih dan terumbu karang indah.'],
+['Kekayaan alam yang TIDAK bisa diperbarui adalah ...',['Kakao','Cengkih','Rumput laut','Nikel'],3,'Nikel ada di dalam tanah dan tidak bisa tumbuh lagi. Kakao, cengkih, dan rumput laut bisa ditanam kembali.'],
+['Mengapa hutan harus kita jaga?',['Agar banyak sampah','Agar air bersih, udara segar, dan hewan tetap ada','Agar sungai kering','Agar tanah longsor'],1,'Hutan memberi air, udara bersih, dan rumah bagi hewan.']
+];
+
+// ---------- Tab ----------
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+  if(b.dataset.t==='peta')setTimeout(resize,30);
+  if(b.dataset.t==='nilai')renderTable();
+});
+
+// ---------- Geometry helpers ----------
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+function inside(x,y){let c=false;for(let i=0,j=POLY.length-1;i<POLY.length;j=i++){const[a,b]=POLY[i],[p,q]=POLY[j];if((b>y)!==(q>y)&&x<(p-a)*(y-b)/(q-b)+a)c=!c}return c}
+function dist(x,y){let m=1e9;for(let i=0,j=POLY.length-1;i<POLY.length;j=i++){const[a,b]=POLY[i],[p,q]=POLY[j];const dx=p-a,dy=q-b;let t=((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy);t=Math.max(0,Math.min(1,t));const d=Math.hypot(x-(a+t*dx),y-(b+t*dy));if(d<m)m=d}return m}
+function H(lo,la){const d=dist(lo,la);if(!inside(lo,la))return -0.4*sm(0,.9,d);let m=0;for(const g of MT)m+=g[2]*Math.exp(-((lo-g[0])**2+(la-g[1])**2)/(2*g[3]*g[3]));const n=.06*Math.sin(lo*9)*Math.cos(la*8)+.04*Math.sin(lo*23+la*17);return sm(0,.3,d)*(.04+Math.max(0,m)+Math.max(0,n))}
+const ST=[[0,[.9,.84,.6]],[.06,[.55,.78,.38]],[.4,[.27,.6,.27]],[.8,[.18,.43,.2]],[1.1,[.5,.4,.28]],[1.5,[.92,.92,.9]]];
+function colr(h){if(h<0){const t=Math.min(1,-h/.4);return[.35-.25*t,.75-.39*t,.88-.28*t]}for(let i=1;i<ST.length;i++){if(h<=ST[i][0]){const a=ST[i-1],b=ST[i],t=(h-a[0])/(b[0]-a[0]);return a[1].map((v,k)=>v+(b[1][k]-v)*t)}}return ST[ST.length-1][1]}
+const SC=10,VS=1.8,LO0=121.5,LA0=-.8;
+const X=lo=>(lo-LO0)*SC,Z=la=>-(la-LA0)*SC;
+
+// ---------- Scene ----------
+const stage=document.getElementById('stage'),cv=document.getElementById('cv');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,1,.1,500);
+scene.add(new THREE.HemisphereLight(0xffffff,0x557766,.85));
+const sun=new THREE.DirectionalLight(0xfff4dd,.8);sun.position.set(-30,40,20);scene.add(sun);
+const G=new THREE.Group();scene.add(G);
+
+(function(){
+  const lo0=119.2,lo1=123.8,la0=1.7,la1=-3.4,N=150,M=150,pos=[],col=[],idx=[];
+  for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){
+    const lo=lo0+(lo1-lo0)*i/N,la=la0+(la1-la0)*j/M,h=H(lo,la);
+    pos.push(X(lo),h*VS*SC/4*2,Z(la));col.push(...colr(h));
+  }
+  for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+1,c=a+N+1,d=c+1;idx.push(a,c,b,b,c,d)}
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  g.setIndex(idx);g.computeVertexNormals();
+  G.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true})));
+})();
+const Y=(lo,la)=>Math.max(0,H(lo,la))*VS*SC/4*2;
+
+function tex(draw,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);return t}
+const sprites=[];
+RES.forEach(r=>{
+  const t=tex((x,w,h)=>{x.beginPath();x.arc(64,64,56,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=8;x.strokeStyle='#1f8a4c';x.stroke();x.font='64px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(r.e,64,70)},128,128);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false}));
+  const y=Y(r.lo,r.la);s.position.set(X(r.lo),y+2.2,Z(r.la));s.scale.set(2.6,2.6,1);s.renderOrder=5;s.userData={r,y:y+2.2};
+  G.add(s);sprites.push(s);
+  const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(X(r.lo),y,Z(r.la)),new THREE.Vector3(X(r.lo),y+1.8,Z(r.la))]),new THREE.LineBasicMaterial({color:0xffffff}));G.add(l);
+});
+LAB.forEach(([n,lo,la])=>{
+  const t=tex((x,w,h)=>{x.font='700 34px sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=7;x.strokeStyle='rgba(0,40,20,.85)';x.strokeText(n,w/2,h/2);x.fillStyle='#fff';x.fillText(n,w/2,h/2)},256,64);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false}));
+  s.position.set(X(lo),Y(lo,la)+.5,Z(la));s.scale.set(5,1.25,1);s.renderOrder=3;G.add(s);
+});
+
+// ---------- Kamera / interaksi ----------
+let yaw=0,el=.95,dst=64,arOn=false,sel=null;
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stage);
+const pts=new Map();let moved=0;const rc=new THREE.Raycaster();
+const dd=a=>Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;hint.style.display='none'});
+cv.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);
+  if(pts.size===1){const dx=e.clientX-p[0],dy=e.clientY-p[1];yaw-=dx*.006;el=Math.min(1.45,Math.max(.35,el+dy*.004));moved+=Math.abs(dx)+Math.abs(dy);pts.set(e.pointerId,[e.clientX,e.clientY])}
+  else if(pts.size===2){const d0=dd([...pts.values()]);pts.set(e.pointerId,[e.clientX,e.clientY]);const d1=dd([...pts.values()]);if(d1>0)dst=Math.min(110,Math.max(25,dst*d0/d1));moved+=9}
+});
+const up=e=>{if(pts.size===1&&moved<6&&e.type==='pointerup'){const r=cv.getBoundingClientRect();rc.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-((e.clientY-r.top)/r.height*2-1)},cam);const h=rc.intersectObjects(sprites.slice());if(h.length)pick(h[0].object.userData.r.id)}pts.delete(e.pointerId)};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();dst=Math.min(110,Math.max(25,dst*(1+e.deltaY*.001)))},{passive:false});
+zi.onclick=()=>dst=Math.max(25,dst*.85);zo.onclick=()=>dst=Math.min(110,dst/.85);
+
+// Mode AR (kamera)
+let stream=null;
+ar.onclick=async()=>{
+  if(arOn){arOn=false;stage.classList.remove('ar');if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}G.scale.setScalar(1);hint.textContent='Geser untuk memutar';hint.style.display='';return}
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+    vid.srcObject=stream;await vid.play();arOn=true;stage.classList.add('ar');G.scale.setScalar(.75);
+    hint.textContent='Mode AR aktif. Arahkan kamera ke meja.';hint.style.display='';
+  }catch(err){hint.textContent='Kamera tidak bisa dibuka. Izinkan kamera atau buka di browser HP.';hint.style.display=''}
+};
+
+// Ilustrasi produk
+const S=(a,b,body)=>`<svg viewBox="0 0 240 140" role="img" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="r" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="240" height="140" fill="url(#g)"/>${body}</svg>`;
+const ILL={
+nikel:S('#eceff1','#90a4ae','<ellipse cx="120" cy="122" rx="95" ry="10" fill="#455a64" opacity=".35"/><polygon points="45,116 70,68 118,56 160,88 150,118" fill="#b0bec5"/><polygon points="70,68 118,56 104,92" fill="#eceff1"/><polygon points="104,92 118,56 160,88" fill="#cfd8dc"/><polygon points="104,92 160,88 150,118 45,116" fill="#78909c"/><polygon points="150,118 175,84 205,96 212,118" fill="#90a4ae"/><polygon points="175,84 205,96 188,100" fill="#eceff1"/><circle cx="95" cy="72" r="14" fill="url(#r)"/><circle cx="185" cy="90" r="8" fill="url(#r)"/>'),
+gas:S('#0d2b4d','#1976d2','<ellipse cx="120" cy="112" rx="60" ry="12" fill="#263238"/><rect x="92" y="102" width="56" height="10" rx="3" fill="#546e7a"/><path d="M120 18C148 52 162 74 152 100C146 114 94 114 88 100C78 74 104 58 120 18Z" fill="#ff7a00"/><path d="M120 52C136 74 142 90 134 103C127 111 108 111 105 100C99 84 111 74 120 52Z" fill="#ffd54f"/><path d="M120 78C127 88 128 98 122 104C115 106 112 98 120 78Z" fill="#fff8e1"/>'),
+kakao:S('#f5e6d3','#c9a27a','<ellipse cx="92" cy="72" rx="58" ry="32" transform="rotate(-20 92 72)" fill="#d9822b"/><g transform="rotate(-20 92 72)" stroke="#a65a12" stroke-width="2" fill="none"><path d="M40 72Q92 56 144 72"/><path d="M44 60Q92 44 140 60"/><path d="M44 84Q92 100 140 84"/></g><ellipse cx="92" cy="72" rx="58" ry="32" transform="rotate(-20 92 72)" fill="url(#r)"/><ellipse cx="70" cy="108" rx="26" ry="14" fill="#f8f0e0"/><ellipse cx="62" cy="108" rx="7" ry="5" fill="#5d4037"/><ellipse cx="74" cy="106" rx="7" ry="5" fill="#4e342e"/><ellipse cx="84" cy="110" rx="7" ry="5" fill="#5d4037"/><rect x="150" y="70" width="64" height="46" rx="4" fill="#4e2a1a"/><path d="M150 85H214M150 100H214M171 70V116M192 70V116" stroke="#2e1710" stroke-width="2"/><rect x="152" y="72" width="18" height="12" fill="#fff" opacity=".12"/>'),
+cengkih:S('#3e2723','#8d6e63','<path d="M10 120Q60 70 120 80" stroke="#2e7d32" stroke-width="6" fill="none"/><ellipse cx="36" cy="96" rx="22" ry="9" transform="rotate(-30 36 96)" fill="#43a047"/><ellipse cx="200" cy="40" rx="24" ry="9" transform="rotate(25 200 40)" fill="#388e3c"/>'+[[70,40,-30],[110,30,10],[150,48,40],[90,86,-60],[130,84,25],[170,92,60],[60,108,-10]].map(c=>`<g transform="translate(${c[0]} ${c[1]}) rotate(${c[2]})"><path d="M0 0L-3 36L3 36Z" fill="#5d3a1a"/><path d="M0 0L-3 36L0 36Z" fill="#3b2211"/><circle cx="0" cy="-2" r="6" fill="#7a4a22"/><path d="M-8 -4L0 -2L-6 3M8 -4L0 -2L6 3M0 -10L0 -2" stroke="#4a2c12" stroke-width="3" fill="none"/><circle cx="-1" cy="-3" r="2" fill="#a9733a"/></g>`).join('')),
+sawit:S('#aed581','#558b2f','<path d="M10 20Q80 0 120 30M230 20Q160 0 120 30M20 70Q60 40 100 30M220 70Q180 40 140 30" stroke="#2e7d32" stroke-width="7" fill="none"/><clipPath id="c"><ellipse cx="120" cy="84" rx="50" ry="46"/></clipPath><ellipse cx="120" cy="84" rx="50" ry="46" fill="#7a2a0c"/><g clip-path="url(#c)">'+Array.from({length:42},(_,i)=>{const a=i%7,b=Math.floor(i/7);return `<circle cx="${76+a*15+(b%2)*7}" cy="${48+b*14}" r="8" fill="${i%3?'#ef6c00':'#bf360c'}"/><circle cx="${74+a*15+(b%2)*7}" cy="${46+b*14}" r="2.5" fill="#fff" opacity=".5"/>`}).join('')+'</g>'),
+emas:S('#263238','#546e7a','<ellipse cx="120" cy="122" rx="95" ry="9" fill="#000" opacity=".3"/><polygon points="50,112 66,70 170,70 190,112" fill="#f9a825"/><polygon points="66,70 170,70 160,58 80,58" fill="#ffe082"/><polygon points="50,112 66,70 80,58 62,100" fill="#ffd54f"/><path d="M80 80H160" stroke="#fff8e1" stroke-width="3" opacity=".6"/><polygon points="170,108 184,90 206,94 214,110 196,118" fill="#ffca28"/><polygon points="184,90 206,94 196,100" fill="#fff3b0"/><polygon points="20,116 30,102 48,104 54,116 36,122" fill="#ffb300"/><path d="M104 30l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff" opacity=".85"/>'),
+bawang:S('#f1f8e9','#c5e1a5','<path d="M70 60Q60 20 52 10M95 50Q96 20 108 6M150 52Q160 22 176 14" stroke="#558b2f" stroke-width="5" fill="none"/><g><path d="M70 58Q36 70 44 100Q50 122 82 120Q112 114 100 82Q92 62 70 58Z" fill="#a31545"/><path d="M60 70Q76 100 74 118" stroke="#c2185b" stroke-width="3" fill="none"/><path d="M150 50Q112 58 120 94Q128 124 164 118Q192 108 182 80Q176 56 150 50Z" fill="#ad1457"/><path d="M140 64Q154 92 150 118" stroke="#d81b60" stroke-width="3" fill="none"/></g><ellipse cx="202" cy="112" rx="26" ry="20" fill="#f8e1ee"/><ellipse cx="202" cy="112" rx="19" ry="14" fill="none" stroke="#c2185b" stroke-width="2"/><ellipse cx="202" cy="112" rx="11" ry="8" fill="none" stroke="#c2185b" stroke-width="2"/>'),
+hutan:S('#b3e5fc','#e8f5e9','<circle cx="196" cy="26" r="14" fill="#fff59d"/><polygon points="0,100 60,40 110,80 160,30 240,100" fill="#78909c" opacity=".7"/><rect y="96" width="240" height="44" fill="#2e7d32"/>'+Array.from({length:14},(_,i)=>{const x=10+i*17,y=100+(i%3)*10;return `<rect x="${x-2}" y="${y}" width="4" height="14" fill="#4e342e"/><polygon points="${x},${y-46} ${x-13},${y+2} ${x+13},${y+2}" fill="${i%2?'#2e7d32':'#1b5e20'}"/><polygon points="${x},${y-46} ${x-4},${y-30} ${x+4},${y-30}" fill="#66bb6a"/>`}).join('')+'<ellipse cx="120" cy="128" rx="12" ry="7" fill="#212121"/><circle cx="130" cy="121" r="5" fill="#212121"/><path d="M134 119l9 2-9 1z" fill="#fdd835"/><circle cx="128" cy="119" r="1.3" fill="#fff"/>'),
+danau:S('#81d4fa','#e1f5fe','<polygon points="0,78 50,34 90,66 140,26 190,64 240,40 240,84 0,84" fill="#5d8a6a"/><polygon points="140,26 125,50 150,46" fill="#fff" opacity=".7"/><rect y="84" width="240" height="56" fill="#0288d1"/><rect y="84" width="240" height="56" fill="url(#g)" opacity=".25"/><polygon points="0,86 50,110 90,92 140,118 190,94 240,106 240,86" fill="#5d8a6a" opacity=".35"/><path d="M20 100h40M120 108h60M170 124h50M40 126h46" stroke="#fff" stroke-width="2" opacity=".6"/>'),
+rotan:S('#efebe9','#bcaaa4','<path d="M10 130Q40 60 20 10M30 130Q70 70 60 20" stroke="#c8964f" stroke-width="5" fill="none"/><path d="M20 70l10 -3M26 40l9 -4M50 90l10 -3" stroke="#7a5a2a" stroke-width="2"/><path d="M90 70L206 70L190 124Q148 134 106 124Z" fill="#c8964f"/><path d="M104 70V128M122 70V130M140 70V132M158 70V131M176 70V128" stroke="#8d5a1e" stroke-width="2"/><path d="M97 88H199M101 104H195M105 117H191" stroke="#a9733a" stroke-width="3"/><ellipse cx="148" cy="70" rx="58" ry="11" fill="#a9733a"/><ellipse cx="148" cy="70" rx="50" ry="7" fill="#6d4c2a"/><path d="M96 70Q148 14 200 70" stroke="#a9733a" stroke-width="5" fill="none"/>'),
+togean:S('#80deea','#006064','<path d="M30 130V90M30 100L14 80M30 96L46 74M80 130V84M80 96L62 70M80 92L98 66M80 84V56" stroke="#ec407a" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M170 130V96M170 106L154 84M170 102L186 80M214 130V100M214 110L202 92" stroke="#ff8a65" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M0 130Q60 118 120 130T240 130V140H0Z" fill="#e0c9a0"/><g transform="translate(130 62)"><path d="M-34 0L-50 -14L-50 14Z" fill="#ef6c00"/><ellipse rx="34" ry="20" fill="#ff7a00"/><path d="M-8 -19Q-2 0 -8 19M14 -17Q20 0 14 17" stroke="#fff" stroke-width="6" fill="none"/><circle cx="22" cy="-4" r="3.5" fill="#111"/></g><circle cx="60" cy="40" r="4" fill="#fff" opacity=".6"/><circle cx="70" cy="26" r="3" fill="#fff" opacity=".6"/>'),
+rumput:S('#4dd0e1','#00695c','<rect width="240" height="14" fill="#b2ebf2" opacity=".6"/><path d="M20 12V60M80 12V60M140 12V60M200 12V60M20 36H200" stroke="#fff" stroke-width="2" opacity=".7"/><circle cx="20" cy="12" r="5" fill="#ffeb3b"/><circle cx="80" cy="12" r="5" fill="#ffeb3b"/><circle cx="140" cy="12" r="5" fill="#ffeb3b"/><circle cx="200" cy="12" r="5" fill="#ffeb3b"/>'+[[40,'#8d6e3a'],[75,'#6b8e23'],[110,'#a0763a'],[150,'#5a8a2a'],[190,'#8d6e3a']].map(c=>`<path d="M${c[0]} 136Q${c[0]-16} 100 ${c[0]} 80T${c[0]+2} 36" stroke="${c[1]}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M${c[0]+2} 100Q${c[0]+22} 90 ${c[0]+18} 70M${c[0]-2} 120Q${c[0]-22} 108 ${c[0]-18} 90" stroke="${c[1]}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join(''))
+};
+// Info & tombol
+const chips=document.getElementById('chips'),info=document.getElementById('info');
+RES.forEach(r=>{const b=document.createElement('button');b.className='chip';b.dataset.id=r.id;b.textContent=r.e+' '+r.n;b.onclick=()=>pick(r.id);chips.appendChild(b)});
+const PK='sulteng-foto';function photos(){try{return JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){return {}}}
+function pick(id){
+  sel=id;const r=RES.find(x=>x.id===id);
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.id===id));
+  info.textContent='';
+  const h=document.createElement('h2');h.textContent=r.e+' '+r.n;
+  const d=document.createElement('div');d.className='tag';d.textContent='📍 Lokasi: '+r.d;
+  const type=document.createElement('div');type.className='note';type.textContent='Kategori: '+({nikel:'bahan tambang',gas:'energi',kakao:'hasil perkebunan',cengkih:'hasil perkebunan',sawit:'hasil perkebunan',emas:'bahan tambang',bawang:'hasil pertanian',hutan:'hutan dan keanekaragaman hayati',danau:'perairan',rotan:'hasil hutan',togean:'laut dan perikanan',rumput:'budidaya laut'}[r.id]||'kekayaan alam');
+  const ph=document.createElement('div');ph.className='ph';ph.innerHTML=ILL[r.id]||'';const phTitle=document.createElement('div');phTitle.className='learnhead';phTitle.textContent='Mengenal kekayaan alam ini';
+  const p=document.createElement('p');p.className='learntext';p.textContent=r.t;
+  const f=document.createElement('div');f.className='fact';f.textContent='🌱 Cara menjaga / fakta penting: '+r.f;
+  const Qs={nikel:'nickel ore',gas:'natural gas flame',kakao:'cacao pod',cengkih:'cloves spice',sawit:'oil palm fruit bunch',emas:'gold nugget',bawang:'shallot',hutan:'Lore Lindu National Park',danau:'Lake Poso',rotan:'rattan palm',togean:'Togean Islands',rumput:'seaweed farming Indonesia'};
+  const cap=document.createElement('div');cap.className='note';const ps=photos();if(ps[r.id]){ph.innerHTML='';const im=new Image();im.src=ps[r.id];im.alt=r.n;im.style.cssText='display:block;width:100%';ph.append(im)}cap.textContent=ps[r.id]?'Foto asli yang dipasang guru.':'Gambar di atas hanya ilustrasi, bukan foto asli. Guru bisa memasang foto asli dengan tombol di bawah.';
+  const lk=document.createElement('a');lk.className='btn';lk.style.cssText='display:inline-block;margin-top:6px;text-decoration:none';lk.target='_blank';lk.rel='noopener noreferrer';lk.textContent='📷 Lihat foto asli';lk.href='https://commons.wikimedia.org/w/index.php?ns6=1&search='+encodeURIComponent(Qs[r.id]||r.n);
+  const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.style.display='none';
+  const ub=document.createElement('button');ub.className='btn';ub.style.cssText='margin:6px 6px 0 0';ub.textContent='📷 Pasang foto asli (guru)';ub.onclick=()=>fi.click();
+  fi.onchange=()=>{const f0=fi.files[0];if(!f0)return;const img=new Image();img.onload=()=>{const k=Math.min(1,720/img.width),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const a=photos();a[r.id]=c.toDataURL('image/jpeg',.8);try{localStorage.setItem(PK,JSON.stringify(a));pick(r.id)}catch(e){cap.textContent='Penyimpanan penuh atau tidak tersedia. Foto tidak tersimpan.'}};img.onerror=()=>{cap.textContent='File bukan gambar yang bisa dibaca.'};img.src=URL.createObjectURL(f0)};
+  const rb=document.createElement('button');rb.className='btn';rb.style.cssText='margin:6px 6px 0 0';rb.textContent='Hapus foto';rb.style.display=ps[r.id]?'':'none';rb.onclick=()=>{const a=photos();delete a[r.id];try{localStorage.setItem(PK,JSON.stringify(a))}catch(e){}pick(r.id)};
+  info.append(h,d,type,phTitle,ph,cap,ub,rb,fi,lk,p,f);
+}
+
+// Animasi
+let T=0;
+(function loop(){requestAnimationFrame(loop);T+=.03;
+  cam.position.set(Math.sin(yaw)*Math.cos(el)*dst,Math.sin(el)*dst,Math.cos(yaw)*Math.cos(el)*dst);cam.lookAt(0,0,0);
+  sprites.forEach(s=>{const u=s.userData,on=u.r.id===sel;s.position.y=u.y+Math.sin(T+u.r.lo)*.25;s.scale.setScalar(on?3.6:2.6)});
+  renderer.render(scene,cam)})();
+resize();
+
+// ---------- Kuis ----------
+const qbox=document.getElementById('qbox');
+let nama='',kelas='',qi=0,skor=0,locked=false;
+function el_(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function mulai(){
+  qbox.textContent='';
+  qbox.append(el_('h2','','Kuis Kekayaan Alam Sulawesi Tengah'),el_('p','note','10 soal. Setiap soal bernilai 10.'));
+  const l1=el_('label','','Nama'),i1=document.createElement('input');i1.placeholder='Nama lengkap';i1.maxLength=40;
+  const l2=el_('label','','Kelas'),i2=document.createElement('input');i2.placeholder='Contoh: 5A';i2.maxLength=10;
+  const b=el_('button','btn pri','Mulai Kuis');const m=el_('p','note','');
+  b.onclick=()=>{nama=i1.value.trim();kelas=i2.value.trim();if(!nama||!kelas){m.textContent='Isi nama dan kelas dulu ya.';return}qi=0;skor=0;soal()};
+  qbox.append(l1,i1,l2,i2,b,m);
+}
+function soal(){
+  locked=false;const q=Q[qi];qbox.textContent='';
+  const bar=el_('div','bar');const bi=document.createElement('i');bi.style.width=(qi/Q.length*100)+'%';bar.append(bi);
+  qbox.append(bar,el_('div','note','Soal '+(qi+1)+' dari '+Q.length),el_('h2','',q[0]));
+  const fb=el_('div','fact');fb.style.display='none';
+  q[1].forEach((o,k)=>{const b=el_('button','opt',String.fromCharCode(65+k)+'. '+o);
+    b.onclick=()=>{if(locked)return;locked=true;const ok=k===q[2];if(ok)skor++;
+      b.classList.add(ok?'ok':'no');if(!ok)qbox.querySelectorAll('.opt')[q[2]].classList.add('ok');
+      fb.textContent=(ok?'✅ Benar! ':'❌ Belum tepat. ')+q[3];fb.style.display='';nx.style.display=''};
+    qbox.append(b)});
+  const nx=el_('button','btn pri',qi===Q.length-1?'Lihat Hasil':'Soal Berikutnya');nx.style.display='none';nx.style.marginTop='10px';
+  nx.onclick=()=>{qi++;qi<Q.length?soal():selesai()};
+  qbox.append(fb,nx);
+}
+function selesai(){
+  const nilai=skor*10;
+  const rec={nama,kelas,nilai,benar:skor,waktu:new Date().toLocaleString('id-ID')};
+  const all=load();all.push(rec);save(all);
+  qbox.textContent='';
+  qbox.append(el_('h2','','Hasil '+nama),el_('p','big',String(nilai)),el_('p','',skor+' dari '+Q.length+' soal benar. '+(nilai>=80?'Hebat sekali! 🎉':nilai>=60?'Bagus! Ayo belajar lagi di peta. 👍':'Tetap semangat! Coba pelajari peta lagi. 💪')));
+  const r=el_('div','row');const a=el_('button','btn pri','Ulangi Kuis'),b=el_('button','btn','Lihat Rekap Nilai');
+  a.onclick=mulai;b.onclick=()=>document.querySelector('[data-t=nilai]').click();r.append(a,b);qbox.append(r);
+}
+mulai();
+
+// ---------- Nilai ----------
+const KEY='sulteng-nilai-siswa';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return mem}}
+let mem=[];
+function save(a){mem=a;try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function renderTable(){
+  const a=load(),tb=document.getElementById('tb');tb.textContent='';
+  document.getElementById('empty').style.display=a.length?'none':'';
+  a.forEach((r,i)=>{const tr=document.createElement('tr');[i+1,r.nama,r.kelas,r.nilai,r.benar+'/10',r.waktu].forEach(v=>tr.append(el_('td','',String(v))));tb.append(tr)});
+}
+const dmsg=document.getElementById('dmsg');
+const cell=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+dl.onclick=async()=>{
+  const a=load();if(!a.length){dmsg.textContent='Belum ada nilai untuk diunduh.';return}
+  const csv=['No,Nama,Kelas,Nilai,Jumlah Benar,Waktu'].concat(a.map((r,i)=>[i+1,cell(r.nama),cell(r.kelas),r.nilai,r.benar,cell(r.waktu)].join(','))).join('\r\n');
+  try{
+    const d=window.claude?await claude.use('downloads'):null;
+    if(!d){dmsg.textContent='Fitur unduh tidak tersedia di tampilan ini. Buka halaman ini langsung di browser.';return}
+    await d.save({filename:'nilai_siswa_sulteng.csv',data:new TextEncoder().encode('\ufeff'+csv)});
+    dmsg.textContent='File nilai_siswa_sulteng.csv siap disimpan.';
+  }catch(e){dmsg.textContent='Unduhan dibatalkan atau gagal. Coba lagi.'}
+};
+let sure=false;
+clr.onclick=()=>{if(!sure){sure=true;clr.textContent='Yakin? Ketuk lagi untuk menghapus';setTimeout(()=>{sure=false;clr.textContent='Hapus semua'},4000);return}
+  sure=false;save([]);renderTable();clr.textContent='Hapus semua'};
+</script>
+</body>
+</html>
